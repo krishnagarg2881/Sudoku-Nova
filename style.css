@@ -1,0 +1,819 @@
+/* ----------------------------------------------------
+ * Sudoku Nova - Styling System (Vanilla CSS)
+ * ---------------------------------------------------- */
+
+:root {
+    /* Color Palette */
+    --bg-primary: #080c14;
+    --bg-surface: rgba(21, 32, 54, 0.45);
+    --bg-surface-hover: rgba(30, 45, 75, 0.6);
+    --bg-surface-active: rgba(45, 65, 105, 0.85);
+    
+    --accent-indigo: hsl(250, 85%, 65%);
+    --accent-indigo-glow: hsla(250, 85%, 65%, 0.35);
+    --accent-blue: hsl(200, 90%, 55%);
+    --accent-blue-glow: hsla(200, 90%, 55%, 0.3);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+    
+    --status-success: hsl(145, 80%, 45%);
+    --status-success-glow: hsla(145, 80%, 45%, 0.25);
+    --status-error: hsl(355, 85%, 55%);
+    --status-error-glow: hsla(355, 85%, 55%, 0.25);
+    --status-warning: hsl(42, 95%, 50%);
+    --status-warning-glow: hsla(42, 95%, 50%, 0.25);
+    
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-color-focus: rgba(255, 255, 255, 0.25);
+    
+    /* Layout Variables */
+    --board-max-size: 500px;
+    --border-radius-lg: 16px;
+    --border-radius-md: 10px;
+    --border-radius-sm: 6px;
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset & Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 1.5rem;
+}
+
+/* Glowing Background Effects */
+.glow-bg {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);
+    top: -150px;
+    left: -150px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow-bg-secondary {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 70%);
+    bottom: -100px;
+    right: -100px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* App Container */
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    color: var(--accent-indigo);
+    filter: drop-shadow(0 0 8px var(--accent-indigo-glow));
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.accent-text {
+    background: linear-gradient(135deg, var(--accent-indigo), var(--accent-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Mode Switcher */
+.mode-selector {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px;
+    border-radius: 99px;
+    border: 1px solid var(--border-color);
+}
+
+.mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 99px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition-smooth);
+}
+
+.mode-btn svg {
+    transition: var(--transition-smooth);
+}
+
+.mode-btn:hover {
+    color: var(--text-primary);
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, var(--accent-indigo), hsla(250, 85%, 55%, 1));
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px var(--accent-indigo-glow);
+}
+
+/* Layout Grid */
+.main-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2.5rem;
+}
+
+/* Board Header Controls */
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.difficulty-picker {
+    display: flex;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: var(--border-radius-sm);
+    padding: 2px;
+    border: 1px solid var(--border-color);
+}
+
+.diff-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.diff-btn:hover {
+    color: var(--text-primary);
+}
+
+.diff-btn.active {
+    background: var(--bg-surface-active);
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.solver-info-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: hsla(200, 90%, 55%, 0.1);
+    color: var(--accent-blue);
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 99px;
+    border: 1px solid var(--accent-blue-glow);
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 var(--accent-blue-glow);
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 hsla(200, 90%, 55%, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px hsla(200, 90%, 55%, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 hsla(200, 90%, 55%, 0);
+    }
+}
+
+.game-timer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 6px 12px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+/* 9x9 Sudoku Grid */
+.sudoku-board-container {
+    width: 100%;
+    max-width: var(--board-max-size);
+    margin: 0 auto 1.5rem auto;
+    position: relative;
+}
+
+.sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--bg-surface);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+/* Sudoku Cells */
+.sudoku-cell {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    outline: none;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    user-select: none;
+}
+
+/* Thicker borders for 3x3 box separation */
+.sudoku-cell:nth-child(3n) {
+    border-right: 3px solid rgba(255, 255, 255, 0.2);
+}
+.sudoku-cell:nth-child(9n) {
+    border-right: none;
+}
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+}
+.sudoku-cell:nth-child(n+73):nth-child(-n+81) {
+    border-bottom: none;
+}
+
+/* Cell Value & Notes Styles */
+.cell-value {
+    font-size: 1.8rem;
+    font-weight: 500;
+    transition: transform 0.15s var(--transition-smooth);
+}
+
+.sudoku-cell.clue {
+    background: rgba(255, 255, 255, 0.03);
+    cursor: not-allowed;
+}
+
+.sudoku-cell.clue .cell-value {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.sudoku-cell.user-val .cell-value {
+    color: var(--accent-blue);
+    font-weight: 500;
+}
+
+/* Mini Notes Grid (3x3) */
+.cell-notes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 3px;
+    pointer-events: none;
+}
+
+.note-digit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+
+.note-digit.active {
+    opacity: 1;
+}
+
+/* Highlights and Focus states */
+.sudoku-cell:hover:not(.clue) {
+    background-color: var(--bg-surface-hover);
+}
+
+.sudoku-cell.selected {
+    background-color: var(--bg-surface-active) !important;
+    box-shadow: inset 0 0 0 2px var(--accent-indigo);
+    z-index: 10;
+}
+
+.sudoku-cell.highlighted {
+    background-color: rgba(99, 102, 241, 0.06);
+}
+
+.sudoku-cell.same-value {
+    background-color: rgba(14, 165, 233, 0.12);
+}
+
+/* Error States */
+.sudoku-cell.error {
+    background-color: rgba(239, 68, 68, 0.08) !important;
+}
+.sudoku-cell.error .cell-value {
+    color: var(--status-error) !important;
+    text-shadow: 0 0 8px var(--status-error-glow);
+    animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+/* Visualizer Active States */
+.sudoku-cell.viz-try {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+}
+.sudoku-cell.viz-try .cell-value {
+    color: var(--status-warning);
+    font-weight: 600;
+    text-shadow: 0 0 8px var(--status-warning-glow);
+    transform: scale(1.1);
+}
+
+.sudoku-cell.viz-backtrack {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+}
+.sudoku-cell.viz-backtrack .cell-value {
+    color: var(--status-error);
+    text-shadow: 0 0 8px var(--status-error-glow);
+    transform: scale(0.95);
+}
+
+.sudoku-cell.viz-resolved {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+}
+.sudoku-cell.viz-resolved .cell-value {
+    color: var(--status-success);
+    font-weight: 600;
+    text-shadow: 0 0 8px var(--status-success-glow);
+    transform: scale(1);
+}
+
+/* Mobile & Mouse Keypad */
+.input-keypad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: var(--board-max-size);
+    margin: 0 auto;
+}
+
+.key-btn {
+    aspect-ratio: 1.5 / 1;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition-smooth);
+}
+
+.key-btn:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--border-color-focus);
+}
+
+.key-btn:active {
+    background: var(--bg-surface-active);
+    transform: scale(0.95);
+}
+
+.erase-btn {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--status-error);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.erase-btn:hover {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Right Panel Cards */
+.controls-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.control-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.control-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 0.5rem;
+}
+
+/* Helper actions layout */
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 12px 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.action-btn svg {
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+}
+
+.action-btn:hover:not(:disabled) {
+    background: var(--bg-surface-hover);
+    color: var(--text-primary);
+    border-color: var(--border-color-focus);
+}
+
+.action-btn:hover:not(:disabled) svg {
+    color: var(--text-primary);
+}
+
+.action-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.action-btn .status-indicator {
+    font-size: 0.65rem;
+    background: var(--text-muted);
+    color: var(--bg-primary);
+    padding: 2px 6px;
+    border-radius: 99px;
+    font-weight: 800;
+}
+
+.action-btn.active {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--accent-indigo);
+    border-color: var(--accent-indigo-glow);
+}
+
+.action-btn.active svg {
+    color: var(--accent-indigo);
+}
+
+.action-btn.active .status-indicator {
+    background: var(--accent-indigo);
+    color: var(--text-primary);
+    box-shadow: 0 0 6px var(--accent-indigo-glow);
+}
+
+/* Button styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-smooth);
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-indigo), hsla(250, 85%, 55%, 1));
+    color: var(--text-primary);
+    box-shadow: 0 4px 14px var(--accent-indigo-glow);
+}
+.btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+    box-shadow: 0 6px 18px var(--accent-indigo-glow);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+.btn-secondary:hover:not(:disabled) {
+    background: var(--bg-surface-hover);
+    border-color: var(--border-color-focus);
+}
+
+.btn-tertiary {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+.btn-tertiary:hover {
+    color: var(--text-primary);
+    border-color: var(--border-color-focus);
+}
+
+.btn-danger {
+    background: var(--status-error);
+    color: var(--text-primary);
+}
+.btn-danger:hover {
+    filter: brightness(1.1);
+}
+
+.btn-danger-outline {
+    background: transparent;
+    color: var(--status-error);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+.btn-danger-outline:hover {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.5);
+}
+
+.btn:active:not(:disabled), .btn-small:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn:disabled, .btn-small:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Solver Primary Column */
+.solver-primary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.25rem;
+}
+
+/* Visualizer Settings & Speeds */
+.visualizer-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.speed-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.speed-container label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.slider-wrapper input[type="range"] {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    outline: none;
+}
+
+.slider-wrapper input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--accent-blue-glow);
+    transition: var(--transition-smooth);
+}
+
+.slider-wrapper input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.visualizer-control-row {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-small {
+    flex: 1;
+    padding: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: var(--transition-smooth);
+}
+
+/* Settings grid layout */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+/* Status Notifications */
+.status-message {
+    padding: 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition-smooth);
+    border: 1px solid transparent;
+}
+
+.status-message.success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--status-success);
+    border-color: var(--status-success-glow);
+}
+
+.status-message.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--status-error);
+    border-color: var(--status-error-glow);
+}
+
+/* Helpers classes */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+    body {
+        padding: 1rem;
+    }
+    
+    .app-container {
+        padding: 1.25rem;
+    }
+    
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .sudoku-board-container {
+        max-width: min(100%, 460px);
+    }
+    
+    .input-keypad {
+        max-width: min(100%, 460px);
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .mode-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .cell-value {
+        font-size: 1.4rem;
+    }
+    
+    .note-digit {
+        font-size: 0.55rem;
+    }
+    
+    .key-btn {
+        font-size: 1.15rem;
+        aspect-ratio: 1.3 / 1;
+    }
+    
+    .board-header {
+        font-size: 0.85rem;
+    }
+    
+    .diff-btn {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+    }
+}
